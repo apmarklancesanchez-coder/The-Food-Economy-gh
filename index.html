@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Food Economy | Rising Food Prices</title>
+  <style>
+    :root {
+      --forest: #234b37;
+      --forest-dark: #1b3829;
+      --cream: #f7f2e8;
+      --paper: #fffdf7;
+      --orange: #c77943;
+      --orange-light: #edb477;
+      --charcoal: #30352f;
+      --muted: #696b62;
+      --border: #e6dfd2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; background: var(--cream); color: var(--charcoal); line-height: 1.7; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+    a { color: inherit; }
+    .site-header { background: var(--forest); color: #fff7e8; padding: 25px 7%; }
+    .logo { display: flex; align-items: center; gap: 12px; font-family: Georgia, serif; font-size: 25px; font-weight: bold; }
+    .site-logo { width: 55px; height: 55px; object-fit: contain; }
+    .header-tagline { font-size: 11px; letter-spacing: 2px; margin-top: 5px; color: #d9e3d6; }
+    .navbar { background: var(--paper); padding: 15px 7%; display: flex; flex-wrap: wrap; gap: 22px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .navbar a { text-decoration: none; font-size: 13px; font-weight: bold; }
+    .navbar a:hover, .sidebar-card a:hover { color: var(--orange); }
+    .hero { background: var(--forest); color: #fff7e8; padding: 75px 8%; display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 45px; }
+    .eyebrow { color: var(--orange); font-size: 11px; font-weight: bold; letter-spacing: 2px; margin-bottom: 15px; }
+    .hero h1 { font-size: clamp(36px, 5vw, 62px); max-width: 750px; margin-bottom: 25px; }
+    .hero h1 span { color: var(--orange-light); }
+    .hero-description { color: #e1e8df; max-width: 600px; margin-bottom: 30px; }
+    .read-button { display: inline-block; background: var(--orange-light); color: #243b2d; padding: 12px 20px; text-decoration: none; font-weight: bold; border-radius: 4px; }
+    .read-button:hover { background: #f5c58f; }
+    .hero-visual { text-align: center; border: 1px solid #66816c; border-radius: 12px; padding: 35px 20px; }
+    .food-symbol { font-size: 95px; margin-bottom: 15px; }
+    .hero-visual p { font-size: 12px; letter-spacing: 2px; margin-top: 10px; }
+    .statistics { padding: 65px 8%; }
+    .section-heading { text-align: center; max-width: 650px; margin: 0 auto 35px; }
+    .section-heading h2 { font-size: 35px; color: var(--forest); margin-bottom: 12px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .stat-card { background: var(--paper); padding: 28px; border: 1px solid var(--border); border-top: 4px solid var(--orange); border-radius: 8px; }
+    .stat-label { font-size: 11px; font-weight: bold; letter-spacing: 1px; }
+    .stat-card h3 { font-family: Arial, sans-serif; color: var(--forest); font-size: 36px; margin: 12px 0; overflow-wrap: anywhere; }
+    .stat-card p:last-child { font-size: 14px; }
+    .source-note { font-size: 12px; color: var(--muted); margin-top: 20px; }
+    .content-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, .8fr); gap: 35px; padding: 30px 8% 70px; align-items: start; }
+    .main-content { min-width: 0; }
+    .content-section { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 35px; margin-bottom: 25px; scroll-margin-top: 85px; }
+    .content-section h2 { color: var(--forest); font-size: 30px; margin-bottom: 20px; }
+    .content-section h3 { color: var(--forest); font-size: 20px; margin: 25px 0 10px; }
+    .content-section p { margin-bottom: 15px; }
+    .content-section ul, .content-section ol { padding-left: 25px; margin: 15px 0; }
+    .content-section li { margin-bottom: 10px; }
+    .highlight-box { background: #f5ead7; border-left: 4px solid var(--orange); padding: 20px; margin-top: 25px; }
+    .highlight-box h3 { margin-top: 0; }
+    .solution-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .solution-card { background: var(--cream); padding: 20px; border-radius: 6px; }
+    .solution-card span { color: var(--orange); font-weight: bold; font-size: 13px; }
+    .solution-card h3 { margin: 10px 0; }
+    .solution-card p { font-size: 14px; margin-bottom: 0; }
+    .sidebar { position: sticky; top: 85px; }
+    .sidebar-card { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-bottom: 20px; }
+    .sidebar-card h3 { color: var(--forest); margin-bottom: 15px; }
+    .sidebar-card ul { padding-left: 20px; }
+    .sidebar-card li { margin-bottom: 12px; font-size: 14px; }
+    .sidebar-card a { display: block; text-decoration: none; color: #315c42; font-size: 14px; margin-bottom: 12px; }
+    .sidebar-highlight { background: var(--forest); color: #fff7e8; }
+    .sidebar-highlight h3, .sidebar-highlight .eyebrow { color: var(--orange-light); }
+    .references-list a { color: #315c42; font-weight: bold; }
+    .five-whys-container, .fishbone-container { width: 100%; text-align: center; overflow: hidden; }
+    .five-whys-image, .fishbone-image { display: block; width: 100%; height: auto; margin: 0 auto; border-radius: 8px; }
+    .five-whys-image { max-width: 100%; }
+    .fishbone-image { max-width: 500px; }
+    .site-footer { background: var(--forest-dark); color: #e6e9df; text-align: center; padding: 40px 7%; margin-top: 40px; }
+    .footer-logo { color: #fff7e8; font-family: Georgia, serif; font-size: 22px; font-weight: bold; margin-bottom: 12px; }
+    .site-footer p { font-size: 13px; margin: 4px 0 8px; }
+    .copyright { color: #bdcbbd; margin-top: 20px; }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding: 50px 6%; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .content-layout { grid-template-columns: 1fr; padding: 20px 5% 45px; }
+      .sidebar { position: static; }
+      .navbar { gap: 12px; padding: 15px 5%; }
+      .content-section { padding: 25px; }
+    }
+    @media (max-width: 480px) {
+      .solution-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 36px; }
+      .stat-card h3 { font-size: 30px; }
+      .logo { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">
+      <img src="https://uploads.onecompiler.io/455n8c456/455ne6k2p/LOGO_HTML.jfif" alt="" class="site-logo">
+      THE FOOD ECONOMY
+    </div>
+    <p class="header-tagline">RESEARCH • FAMILIES • FOOD SECURITY</p>
+  </header>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#basic-research">Basic Research</a>
+    <a href="#philippines">Philippine Impact</a>
+    <a href="#global">Global Impact</a>
+    <a href="#historical">Historical Impact</a>
+    <a href="#references">References</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="eyebrow">SPECIAL RESEARCH REPORT</p>
+      <h1>When Food Prices Rise, <span>Family Budgets Feel the Pressure.</span></h1>
+      <p class="hero-description">Understanding how rising food prices affect household expenses, food security, and the daily lives of families in the Philippines and around the world.</p>
+      <a href="#basic-research" class="read-button">Explore the Research →</a>
+    </div>
+    <div class="hero-visual">
+      <div class="food-symbol">🌾</div>
+      <p>FOOD IS A BASIC NEED.</p>
+      <p>ACCESS SHOULD NOT BE A LUXURY.</p>
+    </div>
+  </section>
+
+  <section class="statistics" id="basic-research">
+    <div class="section-heading">
+      <p class="eyebrow">THE NUMBERS</p>
+      <h2>Understanding Family Expenses</h2>
+      <p>Food and other basic necessities take up a large part of a family's budget.</p>
+    </div>
+    <div class="stats-grid">
+      <article class="stat-card">
+        <p class="stat-label">FOOD AND BEVERAGES</p>
+        <h3>33.3%</h3>
+        <p>Share of total family expenditure in the Philippines in 2025, according to our research draft.</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">HOUSING AND UTILITIES</p>
+        <h3>21.6%</h3>
+        <p>Share of family expenditure on housing, water, electricity, gas, and other fuels in 2025.</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">FAMILY EXPENDITURE</p>
+        <h3>₱321,850</h3>
+        <p>Reported average annual family expenditure in 2025, according to our research draft.</p>
+      </article>
+    </div>
+    <p class="source-note">Source noted in our draft: Philippine Statistics Authority. Verify these figures against the original report.</p>
+  </section>
+
+  <div class="content-layout">
+    <main class="main-content">
+      <section class="content-section" id="introduction">
+        <p class="eyebrow">01 / INTRODUCTION</p>
+        <h2>Why This Issue Matters</h2>
+        <p>Food is one of the most important basic needs of every family. However, when the prices of rice, meat, vegetables, and other groceries increase, families may struggle to manage their household expenses.</p>
+        <p>Families must balance their income with the costs of food, housing, electricity, transportation, education, and health care. When expenses increase faster than income, managing the household budget becomes more difficult.</p>
+      </section>
+
+      <section class="content-section">
+        <p class="eyebrow">02 / BASIC RESEARCH</p>
+        <h2>Why Managing Expenses Is Difficult</h2>
+        <p>Managing household expenses requires families to divide their income among daily needs. Rising food prices can leave less money for other necessities and savings.</p>
+        <p>Our research draft states that average annual family expenditure increased from ₱258,050 in 2023 to ₱321,850 in 2025. Average annual family income increased from ₱353,230 to ₱411,350 during the same period. These figures must be checked against the original PSA report.</p>
+        <div class="highlight-box">
+          <h3>Key Finding</h3>
+          <p>When household expenses rise faster than family income, families may need to change their spending habits or reduce spending on other needs.</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="causes">
+        <p class="eyebrow">03 / CAUSES</p>
+        <h2>What Causes the Problem?</h2>
+        <p>Rising food prices and difficulty managing household expenses can be connected to several factors, including:</p>
+        <ul>
+          <li>Higher fuel and transportation costs</li>
+          <li>Crop damage caused by severe weather</li>
+          <li>Higher farming and food production costs</li>
+          <li>Changes in food supply and demand</li>
+          <li>Limited household income and purchasing power</li>
+        </ul>
+        <h3>The 5 Whys</h3>
+        <div class="five-whys-container">
+          <img src="https://uploads.onecompiler.io/455n8c456/455ne6k2p/5WHYS_IMAGE_HTML6.jfif" alt="Our group's 5 Whys analysis" class="five-whys-image">
+        </div>
+        <h3>Fishbone Diagram</h3>
+        <div class="fishbone-container">
+          <img src="https://uploads.onecompiler.io/455n8c456/455ne6k2p/FISHBONE_DIAGRAM_HTML_IPBAv2.png" alt="Our group's fishbone diagram" class="fishbone-image">
+        </div>
+      </section>
+
+      <section class="content-section" id="philippines">
+        <p class="eyebrow">04 / PHILIPPINES</p>
+        <h2>The Impact on Filipino Families</h2>
+        <p>Rising food prices can make it harder for Filipino families to afford daily meals and other basic necessities. Families with limited incomes may need to buy less food or choose cheaper alternatives.</p>
+        <p>If families cannot afford nutritious food, their health may be affected. Medical expenses can then add another financial burden to a household that is already struggling.</p>
+        <div class="highlight-box">
+          <h3>Why It Matters</h3>
+          <p>Food affordability affects not only what families eat but also how much money they have for education, health care, transportation, and other expenses.</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="global">
+        <p class="eyebrow">05 / GLOBAL PERSPECTIVE</p>
+        <h2>Food Prices Around the World</h2>
+        <p>Research shared by our group reviewed studies from different countries and found that increases in food prices can have a greater effect on food consumption among poorer households.</p>
+        <p>When food becomes more expensive, families may reduce purchases of meat, fish, and dairy. This can increase the risk of undernutrition among people with limited incomes.</p>
+        <p>International food prices can also be affected by conflict, climate-related crop failures, fertilizer costs, energy prices, and transportation problems.</p>
+        <p class="source-note">Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3685509/" target="_blank" rel="noopener noreferrer">National Library of Medicine research article</a></p>
+      </section>
+
+      <section class="content-section" id="historical">
+        <p class="eyebrow">06 / HISTORICAL PERSPECTIVE</p>
+        <h2>Food Price Increases Through History</h2>
+        <p>The historical research shared by our group describes sharp increases in international food prices during 2007 and 2008, affecting consumers who struggled to afford basic foods.</p>
+        <p>Factors included growing demand, higher fuel prices, drought, crop diseases, and restrictions on food exports.</p>
+        <p>These events showed that food prices can be affected by conditions in other countries. Changes in agriculture, energy costs, and international trade can influence food prices.</p>
+        <p class="source-note"><strong>Source:</strong> <a href="https://www.adb.org/publications/causes-high-food-prices" target="_blank" rel="noopener noreferrer">Asian Development Bank – Causes of High Food Prices (2008)</a></p>
+      </section>
+
+      <section class="content-section" id="solutions">
+        <p class="eyebrow">07 / POSSIBLE SOLUTIONS</p>
+        <h2>How Can Families Manage?</h2>
+        <div class="solution-grid">
+          <article class="solution-card"><span>01</span><h3>Plan a Budget</h3><p>List necessary expenses and set aside money for food and bills first.</p></article>
+          <article class="solution-card"><span>02</span><h3>Plan Meals</h3><p>Prepare a shopping list and compare prices before buying groceries.</p></article>
+          <article class="solution-card"><span>03</span><h3>Reduce Waste</h3><p>Store food properly and use ingredients before they spoil.</p></article>
+          <article class="solution-card"><span>04</span><h3>Support Communities</h3><p>Support efforts that improve access to affordable and nutritious food.</p></article>
+        </div>
+      </section>
+
+      <section class="content-section" id="lessons">
+        <p class="eyebrow">08 / GROUP REFLECTION</p>
+        <h2>Lessons Learned</h2>
+        <p>Through our research, we learned that rising food prices can affect a family's entire budget. Families must balance food expenses with other important needs, and those with lower incomes may face greater difficulties.</p>
+        <p>This issue shows why responsible budgeting, affordable food, and support for vulnerable households are important. Understanding the problem helps us become more aware of the challenges faced by families in our community and around the world.</p>
+      </section>
+
+      <section class="content-section" id="references">
+        <p class="eyebrow">09 / SOURCES</p>
+        <h2>References and Further Reading</h2>
+        <p>The following sources support our research on household expenses, food prices, and food security.</p>
+        <ol class="references-list">
+          <li><a href="https://psa.gov.ph/statistics/income-expenditure/fies" target="_blank" rel="noopener noreferrer">Philippine Statistics Authority — Family Income and Expenditure Survey</a> — Source for Philippine family income and expenditure statistics.</li>
+          <li><a href="https://psa.gov.ph/price-indices/bottom-30" target="_blank" rel="noopener noreferrer">Philippine Statistics Authority — Price Indices for the Bottom 30% Income Households</a> — Information about inflation affecting lower-income households.</li>
+          <li><a href="https://www.da.gov.ph/da-moves-to-curb-food-prices-after-september-surge/" target="_blank" rel="noopener noreferrer">Department of Agriculture — DA Moves to Curb Food Prices After September Surge</a> — Report about food-price increases in the Philippines.</li>
+          <li><a href="https://www.researchgate.net/publication/399921164_Household_Financial_Management_in_Dealing_with_The_Increase_in_Food_Prices" target="_blank" rel="noopener noreferrer">Household Financial Management in Dealing with the Increase in Food Prices</a> — Research shared by Althea about budgeting and managing household spending.</li>
+          <li><a href="https://www.tandfonline.com/doi/full/10.1080/16070658.2016.1216504" target="_blank" rel="noopener noreferrer">Effects of Rising Food Prices on Household Food Security on Female-Headed Households in Runnymede Village, Mopani District, South Africa</a> — Research shared by Althea about food prices and household food security.</li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3685509/" target="_blank" rel="noopener noreferrer">The Effect of Rising Food Prices on Food Consumption: Systematic Review with Meta-Regression</a> — Research shared by Isabelle about the global effects of food-price increases.</li>
+        </ol>
+      </section>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <p class="eyebrow">QUICK FACTS</p>
+        <h3>What to Remember</h3>
+        <ul>
+          <li>Food is a basic human need.</li>
+          <li>Higher prices reduce purchasing power.</li>
+          <li>Low-income families are more vulnerable.</li>
+          <li>Food security depends on supply and access.</li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <p class="eyebrow">RESEARCH GUIDE</p>
+        <h3>Explore the Topic</h3>
+        <a href="#causes">Causes of the Problem →</a>
+        <a href="#philippines">Philippine Impact →</a>
+        <a href="#global">Global Impact →</a>
+        <a href="#historical">Historical Impact →</a>
+        <a href="#solutions">Possible Solutions →</a>
+      </div>
+      <div class="sidebar-card sidebar-highlight">
+        <p class="eyebrow">A REMINDER</p>
+        <h3>Every Family Matters.</h3>
+        <p>Access to affordable, nutritious food is important for the well-being of every household.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-logo">THE FOOD ECONOMY</div>
+    <p>A research project about rising food prices and household expenses.</p>
+    <p>Grade 8-1 | Social Studies Workspace</p>
+    <p class="copyright">© 2026 The Rising Harvest · Created by Group 6, Grade 8–1 · APEC Schools | Family and Consumer Science (FCS)</p>
+  </footer>
+
+  <script>
+    function showTime() {
+      const currentTime = document.getElementById('currentTime');
+      if (currentTime) currentTime.textContent = new Date().toUTCString();
+    }
+
+    showTime();
+    setInterval(showTime, 1000);
+  </script>
+</body>
+</html>
+
+
+/* THE FOOD ECONOMY — Modern Editorial + Infographic */
+:root {
+  --forest: #234b37;
+  --forest-dark: #1b3829;
+  --cream: #f7f2e8;
+  --paper: #fffdf7;
+  --orange: #c77943;
+  --orange-light: #edb477;
+  --charcoal: #30352f;
+  --muted: #696b62;
+  --border: #e6dfd2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+body { font-family: Arial, Helvetica, sans-serif; background: var(--cream); color: var(--charcoal); line-height: 1.7; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+a { color: inherit; }
+.site-header { background: var(--forest); color: #fff7e8; padding: 25px 7%; }
+.logo { font-family: Georgia, serif; font-size: 25px; font-weight: bold; }
+.logo-icon { color: var(--orange-light); }
+.header-tagline { font-size: 11px; letter-spacing: 2px; margin-top: 5px; color: #d9e3d6; }
+.navbar { background: var(--paper); padding: 15px 7%; display: flex; flex-wrap: wrap; gap: 22px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.navbar a { text-decoration: none; font-size: 13px; font-weight: bold; }
+.navbar a:hover, .sidebar-card a:hover { color: var(--orange); }
+.hero { background: var(--forest); color: #fff7e8; padding: 75px 8%; display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 45px; }
+.eyebrow { color: var(--orange); font-size: 11px; font-weight: bold; letter-spacing: 2px; margin-bottom: 15px; }
+.hero h1 { font-size: clamp(36px, 5vw, 62px); max-width: 750px; margin-bottom: 25px; }
+.hero h1 span { color: var(--orange-light); }
+.hero-description { color: #e1e8df; max-width: 600px; margin-bottom: 30px; }
+.read-button { display: inline-block; background: var(--orange-light); color: #243b2d; padding: 12px 20px; text-decoration: none; font-weight: bold; border-radius: 4px; }
+.read-button:hover { background: #f5c58f; }
+.hero-visual { text-align: center; border: 1px solid #66816c; border-radius: 12px; padding: 35px 20px; }
+.food-symbol { font-size: 95px; margin-bottom: 15px; }
+.hero-visual p { font-size: 12px; letter-spacing: 2px; margin-top: 10px; }
+.statistics { padding: 65px 8%; }
+.section-heading { text-align: center; max-width: 650px; margin: 0 auto 35px; }
+.section-heading h2 { font-size: 35px; color: var(--forest); margin-bottom: 12px; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.stat-card { background: var(--paper); padding: 28px; border: 1px solid var(--border); border-top: 4px solid var(--orange); border-radius: 8px; }
+.stat-label { font-size: 11px; font-weight: bold; letter-spacing: 1px; }
+.stat-card h3 { font-family: Arial, sans-serif; color: var(--forest); font-size: 36px; margin: 12px 0; overflow-wrap: anywhere; }
+.stat-card p:last-child { font-size: 14px; }
+.source-note { font-size: 12px; color: var(--muted); margin-top: 20px; }
+.content-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, .8fr); gap: 35px; padding: 30px 8% 70px; align-items: start; }
+.main-content { min-width: 0; }
+.content-section { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 35px; margin-bottom: 25px; scroll-margin-top: 85px; }
+.content-section h2 { color: var(--forest); font-size: 30px; margin-bottom: 20px; }
+.content-section h3 { color: var(--forest); font-size: 20px; margin: 25px 0 10px; }
+.content-section p { margin-bottom: 15px; }
+.content-section ul, .content-section ol { padding-left: 25px; margin: 15px 0; }
+.content-section li { margin-bottom: 10px; }
+.highlight-box { background: #f5ead7; border-left: 4px solid var(--orange); padding: 20px; margin-top: 25px; }
+.highlight-box h3 { margin-top: 0; }
+.solution-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.solution-card { background: var(--cream); padding: 20px; border-radius: 6px; }
+.solution-card span { color: var(--orange); font-weight: bold; font-size: 13px; }
+.solution-card h3 { margin: 10px 0; }
+.solution-card p { font-size: 14px; margin-bottom: 0; }
+.sidebar { position: sticky; top: 85px; }
+.sidebar-card { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-bottom: 20px; }
+.sidebar-card h3 { color: var(--forest); margin-bottom: 15px; }
+.sidebar-card ul { padding-left: 20px; }
+.sidebar-card li { margin-bottom: 12px; font-size: 14px; }
+.sidebar-card a { display: block; text-decoration: none; color: #315c42; font-size: 14px; margin-bottom: 12px; }
+.sidebar-highlight { background: var(--forest); color: #fff7e8; }
+.sidebar-highlight h3 { color: var(--orange-light); }
+.sidebar-highlight .eyebrow { color: var(--orange-light); }
+.references-list a { color: #315c42; font-weight: bold; }
+.site-footer { background: var(--forest-dark); color: #e6e9df; text-align: center; padding: 40px 7%; }
+.footer-logo { color: #fff7e8; font-family: Georgia, serif; font-size: 22px; font-weight: bold; margin-bottom: 12px; }
+.site-footer p { font-size: 13px; margin-bottom: 8px; }
+.copyright { color: #bdcbbd; margin-top: 20px; }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding: 50px 6%; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .content-layout { grid-template-columns: 1fr; padding: 20px 5% 45px; }
+  .sidebar { position: static; }
+  .navbar { gap: 12px; padding: 15px 5%; }
+  .content-section { padding: 25px; }
+}
+@media (max-width: 480px) {
+  .solution-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 36px; }
+  .stat-card h3 { font-size: 30px; }
+}
+
+/* Fishbone diagram size */
+.fishbone-container {
+  text-align: center;
+  overflow: hidden;
+}
+
+.fishbone-image {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+
+.five-whys-container {
+  width: 100%;
+  text-align: center;
+  overflow: visible;
+}
+
+.five-whys-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+
+.site-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Footer */
+.site-footer {
+  background-color: #244b3c;
+  color: #f8f3e75e;
+  text-align: center;
+  padding: 24px 16px;
+  margin-top: 40px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
+
+
+function showTime() {
+	document.getElementById('currentTime').innerHTML = new Date().toUTCString();
+}
+showTime();
+setInterval(function () {
+	showTime();
+}, 1000);

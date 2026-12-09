@@ -1,0 +1,145 @@
+/* THE FOOD ECONOMY — Modern Editorial + Infographic */
+:root {
+  --forest: #234b37;
+  --forest-dark: #1b3829;
+  --cream: #f7f2e8;
+  --paper: #fffdf7;
+  --orange: #c77943;
+  --orange-light: #edb477;
+  --charcoal: #30352f;
+  --muted: #696b62;
+  --border: #e6dfd2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+body { font-family: Arial, Helvetica, sans-serif; background: var(--cream); color: var(--charcoal); line-height: 1.7; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+a { color: inherit; }
+.site-header { background: var(--forest); color: #fff7e8; padding: 25px 7%; }
+.logo { font-family: Georgia, serif; font-size: 25px; font-weight: bold; }
+.logo-icon { color: var(--orange-light); }
+.header-tagline { font-size: 11px; letter-spacing: 2px; margin-top: 5px; color: #d9e3d6; }
+.navbar { background: var(--paper); padding: 15px 7%; display: flex; flex-wrap: wrap; gap: 22px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.navbar a { text-decoration: none; font-size: 13px; font-weight: bold; }
+.navbar a:hover, .sidebar-card a:hover { color: var(--orange); }
+.hero { background: var(--forest); color: #fff7e8; padding: 75px 8%; display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 45px; }
+.eyebrow { color: var(--orange); font-size: 11px; font-weight: bold; letter-spacing: 2px; margin-bottom: 15px; }
+.hero h1 { font-size: clamp(36px, 5vw, 62px); max-width: 750px; margin-bottom: 25px; }
+.hero h1 span { color: var(--orange-light); }
+.hero-description { color: #e1e8df; max-width: 600px; margin-bottom: 30px; }
+.read-button { display: inline-block; background: var(--orange-light); color: #243b2d; padding: 12px 20px; text-decoration: none; font-weight: bold; border-radius: 4px; }
+.read-button:hover { background: #f5c58f; }
+.hero-visual { text-align: center; border: 1px solid #66816c; border-radius: 12px; padding: 35px 20px; }
+.food-symbol { font-size: 95px; margin-bottom: 15px; }
+.hero-visual p { font-size: 12px; letter-spacing: 2px; margin-top: 10px; }
+.statistics { padding: 65px 8%; }
+.section-heading { text-align: center; max-width: 650px; margin: 0 auto 35px; }
+.section-heading h2 { font-size: 35px; color: var(--forest); margin-bottom: 12px; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.stat-card { background: var(--paper); padding: 28px; border: 1px solid var(--border); border-top: 4px solid var(--orange); border-radius: 8px; }
+.stat-label { font-size: 11px; font-weight: bold; letter-spacing: 1px; }
+.stat-card h3 { font-family: Arial, sans-serif; color: var(--forest); font-size: 36px; margin: 12px 0; overflow-wrap: anywhere; }
+.stat-card p:last-child { font-size: 14px; }
+.source-note { font-size: 12px; color: var(--muted); margin-top: 20px; }
+.content-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, .8fr); gap: 35px; padding: 30px 8% 70px; align-items: start; }
+.main-content { min-width: 0; }
+.content-section { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 35px; margin-bottom: 25px; scroll-margin-top: 85px; }
+.content-section h2 { color: var(--forest); font-size: 30px; margin-bottom: 20px; }
+.content-section h3 { color: var(--forest); font-size: 20px; margin: 25px 0 10px; }
+.content-section p { margin-bottom: 15px; }
+.content-section ul, .content-section ol { padding-left: 25px; margin: 15px 0; }
+.content-section li { margin-bottom: 10px; }
+.highlight-box { background: #f5ead7; border-left: 4px solid var(--orange); padding: 20px; margin-top: 25px; }
+.highlight-box h3 { margin-top: 0; }
+.solution-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.solution-card { background: var(--cream); padding: 20px; border-radius: 6px; }
+.solution-card span { color: var(--orange); font-weight: bold; font-size: 13px; }
+.solution-card h3 { margin: 10px 0; }
+.solution-card p { font-size: 14px; margin-bottom: 0; }
+.sidebar { position: sticky; top: 85px; }
+.sidebar-card { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-bottom: 20px; }
+.sidebar-card h3 { color: var(--forest); margin-bottom: 15px; }
+.sidebar-card ul { padding-left: 20px; }
+.sidebar-card li { margin-bottom: 12px; font-size: 14px; }
+.sidebar-card a { display: block; text-decoration: none; color: #315c42; font-size: 14px; margin-bottom: 12px; }
+.sidebar-highlight { background: var(--forest); color: #fff7e8; }
+.sidebar-highlight h3 { color: var(--orange-light); }
+.sidebar-highlight .eyebrow { color: var(--orange-light); }
+.references-list a { color: #315c42; font-weight: bold; }
+.site-footer { background: var(--forest-dark); color: #e6e9df; text-align: center; padding: 40px 7%; }
+.footer-logo { color: #fff7e8; font-family: Georgia, serif; font-size: 22px; font-weight: bold; margin-bottom: 12px; }
+.site-footer p { font-size: 13px; margin-bottom: 8px; }
+.copyright { color: #bdcbbd; margin-top: 20px; }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding: 50px 6%; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .content-layout { grid-template-columns: 1fr; padding: 20px 5% 45px; }
+  .sidebar { position: static; }
+  .navbar { gap: 12px; padding: 15px 5%; }
+  .content-section { padding: 25px; }
+}
+@media (max-width: 480px) {
+  .solution-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 36px; }
+  .stat-card h3 { font-size: 30px; }
+}
+
+/* Fishbone diagram size */
+.fishbone-container {
+  text-align: center;
+  overflow: hidden;
+}
+
+.fishbone-image {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+
+.five-whys-container {
+  width: 100%;
+  text-align: center;
+  overflow: visible;
+}
+
+.five-whys-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+
+.site-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Footer */
+.site-footer {
+  background-color: #244b3c;
+  color: #f8f3e75e;
+  text-align: center;
+  padding: 24px 16px;
+  margin-top: 40px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
